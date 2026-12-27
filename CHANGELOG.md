@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.6.4
+
+- Switch the stable pin branch from `nixos-26.05` to `nixos-26.11`, updating the stable pin to `6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957` and the unstable pin to `08188e72276848880a783b2a36619fe3766f3173`.
+
 ## 0.6.3
 
 - Update the stable pin (`nixos-26.05`) to `6f06d204d8f2d8761d9da78778745974a3216381` and the unstable pin to `31ecbaca1bdefa45dffc409f0250bd8039ea0010`.

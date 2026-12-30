@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Make `petohorvath/nixos-contracts`, `petohorvath/nixos-nftzones`, `petohorvath/nixos-shields`, and `petohorvath/nixos-wanwatch` listed repos, so the Pin-bump tests workflow runs `test` and `test --vm` on them with the proposed pins.
+
 ## 0.6.4
 
 - Switch the stable pin branch from `nixos-26.05` to `nixos-26.11`, updating the stable pin to `6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957` and the unstable pin to `08188e72276848880a783b2a36619fe3766f3173`.

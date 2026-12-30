@@ -102,8 +102,12 @@ class RecordTests(unittest.TestCase):
             [
                 "petohorvath/nix-libnet",
                 "petohorvath/nix-nftypes",
+                "petohorvath/nixos-contracts",
                 "petohorvath/nixos-cross-config",
+                "petohorvath/nixos-nftzones",
                 "petohorvath/nixos-registry",
+                "petohorvath/nixos-shields",
+                "petohorvath/nixos-wanwatch",
             ],
         )
         self.assertEqual(set(report["pins"]), {"stable", "unstable", "stableBranch"})

@@ -2,7 +2,11 @@
   "repos": [
     "petohorvath/nix-libnet",
     "petohorvath/nix-nftypes",
+    "petohorvath/nixos-contracts",
     "petohorvath/nixos-cross-config",
-    "petohorvath/nixos-registry"
+    "petohorvath/nixos-nftzones",
+    "petohorvath/nixos-registry",
+    "petohorvath/nixos-shields",
+    "petohorvath/nixos-wanwatch"
   ]
 }

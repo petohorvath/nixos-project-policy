@@ -8,14 +8,8 @@ Complete changes with the relevant behavioral tests and by running the formatter
 
 ## Agent skills
 
-### Issue tracker
+Shared agent workflow conventions live in [petohorvath/meta](https://github.com/petohorvath/meta/tree/main/docs/agents) (`meta/docs/agents/` at the devnix-labs workspace root): [issue-tracker.md](https://github.com/petohorvath/meta/blob/main/docs/agents/issue-tracker.md), [triage-labels.md](https://github.com/petohorvath/meta/blob/main/docs/agents/triage-labels.md), and [domain.md](https://github.com/petohorvath/meta/blob/main/docs/agents/domain.md). Repository-specific settings:
 
-Track issues and specs in GitHub Issues for `petohorvath/nixos-project-policy`. Before tracker operations, read [issue tracker conventions](docs/agents/issue-tracker.md).
-
-### Triage labels
-
-Use the five default triage roles. Before assigning triage labels, read [the label mapping](docs/agents/triage-labels.md).
-
-### Domain docs
-
-Use the single-context layout with root `GLOSSARY.md` and `docs/adr/`. Before exploring the codebase, read [domain documentation rules](docs/agents/domain.md).
+- **Issue tracker**: GitHub Issues for `petohorvath/nixos-project-policy`; PRs as a request surface: no.
+- **Triage labels**: the five default triage roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`).
+- **Domain docs**: single-context layout with root [GLOSSARY.md](GLOSSARY.md) and [docs/adr/](docs/adr/).

@@ -1,3 +1,7 @@
+---
+status: superseded by ADR-0006
+---
+
 # Share exact nixpkgs revisions across project uses
 
 Superseded by [ADR 0006](0006-independent-selection-and-compatibility.md), which defines independent root selection for all supported members.

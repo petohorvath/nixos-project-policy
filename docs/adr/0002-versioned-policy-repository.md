@@ -1,3 +1,7 @@
+---
+status: superseded by ADR-0009
+---
+
 # Keep policy in a versioned repository
 
 Superseded by [ADR 0009](0009-inputs-public-outputs-and-tests.md), which reduces the policy to inputs, public outputs, and tests.

@@ -21,6 +21,20 @@
           python = pkgs.python3.withPackages (packages: [ packages.pyyaml ]);
           formatter = pkgs.callPackage ./nix/formatter.nix { };
           checker = pkgs.callPackage ./nix/package.nix { };
+          sourceDir = pkgs.lib.cleanSource ./.;
+          mkCheck =
+            {
+              name,
+              packages,
+              script,
+            }:
+            pkgs.runCommand name { nativeBuildInputs = packages; } ''
+              cp -R ${sourceDir} source
+              chmod -R u+w source
+              cd source
+              ${script}
+              touch "$out"
+            '';
           checks = {
             tests = mkCheck {
               name = "policy-tests";
@@ -58,20 +72,6 @@
               '';
             };
           };
-          mkCheck =
-            {
-              name,
-              packages,
-              script,
-            }:
-            pkgs.runCommand name { nativeBuildInputs = packages; } ''
-              cp -R ${sourceDir} source
-              chmod -R u+w source
-              cd source
-              ${script}
-              touch "$out"
-            '';
-          sourceDir = pkgs.lib.cleanSource ./.;
         in
         {
           inherit checker checks formatter;

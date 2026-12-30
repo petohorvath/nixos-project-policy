@@ -64,10 +64,10 @@ nix run --no-update-lock-file .# -- survey ..
 
 `survey` runs `check` on every Git repo directly under the workspace directory, marks the repos listed in `data/repos.json`, and prints a table of rule results per repo to standard error. The commands do not update the checked repo's sources or lock, though `check` and `test` execute its code.
 
-## Nix conventions
+## Nix notes
 
-Root `flake.nix` declares `systems`, inputs, and public outputs. Expressions in `nix/` supply the package and formatter through `pkgs.callPackage`. The check constructor takes named arguments; its callers appear above its implementation.
+`nix/package.nix` and `nix/formatter.nix` supply the package and formatter through `pkgs.callPackage`; this repository stays a plain flake with only `nixpkgs` as an input rather than adopting `flake-parts` and `treefmt-nix`.
 
-The `shell` and `formatter` rules use `nix eval --impure --expr builtins.currentSystem` to identify the host before checking its default development shell and formatter. Dependency and build evaluation use the locked flake. Review command usage, module dependencies, and names as well as lint results.
+The `shell` and `formatter` rules use `nix eval --impure --expr builtins.currentSystem` to identify the host before checking its default development shell and formatter. Dependency and build evaluation use the locked flake.
 
 Probes that must reject lock updates pass `--no-update-lock-file` alone. Do not add `--no-write-lock-file`: in Nix 2.34.6, disabling writes bypasses the update rejection and permits an in-memory replacement lock. `test --nixpkgs stable|unstable` overrides root `nixpkgs` with `--override-input`, which implies `--no-write-lock-file`, so it tests the pins rather than the committed lock.
